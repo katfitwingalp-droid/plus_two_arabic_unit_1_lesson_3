@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>كَيْرَالَا ... وَنِعَمُ اللَّهِ الَّتِي لَا تُحْصَى - PLUS TWO ARABIC UNIT 1 LESSON 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #0288D1;
+        --primary-light: #03A9F4;
+        --secondary: #2E7D32;
+        --accent: #FFB300;
+        --blue: #01579B;
+        --purple: #6A1B9A;
+        --teal: #00897B;
+        --card-bg: #FFFFFF;
+        --text-color: #263238;
+        --shadow: 0 8px 20px rgba(0,0,0,0.12);
+        --radius: 20px;
+    }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; margin: 0; padding: 0; }
+    body {
+        background: linear-gradient(180deg, #E1F5FE 0%, #B3E5FC 50%, #FFFFFF 100%);
+        min-height: 100vh; overflow-x: hidden; color: var(--text-color); direction: rtl;
+        font-family: 'Manjari', 'Segoe UI', Tahoma, sans-serif;
+    }
+    .ar { font-family: 'Traditional Arabic','Scheherazade New','Amiri', serif; font-weight: 700; }
+    .ml { font-family: 'Manjari', sans-serif; font-weight: 700; }
+
+    #app { position: relative; z-index: 1; max-width: 1050px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding: 15px; }
+
+    header { background: rgba(255,255,255,0.97); padding: 12px 20px; border-radius: var(--radius); box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+    .logo-area { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-area h1 { font-size: 1.35rem; color: var(--primary); font-weight: 800; }
+    .logo-area .sub { font-size: 0.8rem; color: #01579B; font-family:'Manjari',sans-serif; font-weight:700; }
+    .logo-area span { font-size: 0.8rem; background: var(--accent); color: #fff; padding: 3px 10px; border-radius: 12px; font-weight: bold; }
+    .stats-bar { display: flex; align-items: center; gap: 15px; background: #FFF9C4; padding: 8px 16px; border-radius: 30px; border: 2px solid #FBC02D; font-weight: bold; font-size: 1.05rem; }
+    .stat-item { display: flex; align-items: center; gap: 5px; }
+    .controls { display: flex; gap: 8px; }
+    .icon-btn { background: #FFF; border: 2px solid #E0E0E0; width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.1rem; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+    .icon-btn:hover { transform: scale(1.1); }
+
+    .progress-container { width: 100%; background: rgba(255,255,255,0.6); height: 10px; border-radius: 10px; overflow: hidden; margin-bottom: 15px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg,#0288D1,#00897B); transition: width .4s ease; }
+
+    .screen { display: none; flex-direction: column; align-items: center; width: 100%; flex: 1; animation: fadeIn .3s ease-in-out; }
+    .screen.active { display: flex; }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+    .home-card { background: rgba(255,255,255,0.95); border-radius: 25px; padding: 30px 20px; text-align: center; box-shadow: var(--shadow); width: 100%; max-width: 780px; margin: auto; border: 4px solid #FFF; }
+    .main-title { color: #01579B; font-size: 2.1rem; margin-bottom: 6px; }
+    .sub-title { color: #0288D1; font-size: 1.3rem; margin-bottom: 8px; }
+    .author-tag { background: #E1F5FE; color: #01579B; display: inline-block; padding: 6px 18px; border-radius: 20px; font-size: 0.95rem; margin-bottom: 22px; font-weight: bold; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; width: 100%; }
+    .btn-menu { padding: 16px 18px; border: none; border-radius: 20px; font-size: 1.1rem; font-weight: bold; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 0 rgba(0,0,0,0.2); text-shadow: 1px 1px 2px rgba(0,0,0,0.3); transition: all .2s; }
+    .btn-menu:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+    .b1{background:linear-gradient(135deg,#0288D1,#01579B);} .b2{background:linear-gradient(135deg,#2E7D32,#1B5E20);}
+    .b3{background:linear-gradient(135deg,#00897B,#004D40);} .b4{background:linear-gradient(135deg,#6A1B9A,#4A148C);}
+    .b5{background:linear-gradient(135deg,#D32F2F,#B71C1C);} .b6{background:linear-gradient(135deg,#E65100,#BF360C);}
+    .b7{background:linear-gradient(135deg,#6D4C41,#3E2723);} .b8{background:linear-gradient(135deg,#455A64,#263238);}
+
+    .section-header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; background: white; padding: 12px 20px; border-radius: 15px; box-shadow: var(--shadow); flex-wrap:wrap; gap:10px; }
+    .section-title { font-size: 1.35rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .back-btn { background: linear-gradient(135deg,#546E7A,#37474F); color:white; border:none; padding:8px 20px; border-radius:20px; font-weight:bold; cursor:pointer; }
+
+    .content-box { background: rgba(255,255,255,0.97); border-radius: 22px; padding: 24px; box-shadow: var(--shadow); width: 100%; max-width: 900px; margin: 0 auto 20px; border: 3px solid #fff; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 18px; width: 100%; padding-bottom: 20px; }
+    .word-card { background: white; border-radius: 20px; padding: 16px; text-align: center; box-shadow: var(--shadow); border: 3px solid #FFF; transition: all .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+    .word-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .word-card.playing { animation: pulseCard .6s infinite alternate; border-color: var(--secondary); background:#E1F5FE; }
+    @keyframes pulseCard { from{transform:scale(1);} to{transform:scale(1.05);} }
+    .card-svg-container { width: 90px; height: 90px; display:flex; justify-content:center; align-items:center; margin-bottom:10px; }
+    .card-svg-container svg { width:100%; height:100%; }
+    .word-arabic { font-size: 1.45rem; margin-bottom: 6px; color: #01579B; }
+    .word-meaning { font-size: 0.85rem; color:#444; margin-bottom:10px; font-family:'Manjari',sans-serif; font-weight:700; }
+    .replay-btn { background: #E1F5FE; color: #0288D1; border: none; padding: 6px 14px; border-radius: 15px; font-size: 0.85rem; font-weight: bold; cursor:pointer; }
+
+    .story-title { text-align:center; font-size:1.6rem; color:var(--primary); margin-bottom:16px; background:linear-gradient(90deg,#0288D1,#01579B); display:inline-block; padding:8px 30px; border-radius:30px; color:#fff; }
+    .story-title-wrap{ text-align:center; width:100%; margin-bottom:18px;}
+    .story-para { background:#F5F5F5; border-right:5px solid var(--primary); padding:14px 18px; border-radius:14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .story-para p { font-size:1.25rem; line-height:2.2; flex:1; min-width:250px; }
+    .mini-play { background: var(--blue); color:white; border:none; width:42px; height:42px; border-radius:50%; cursor:pointer; font-size:1.1rem; flex-shrink:0; }
+    .read-all-btn { background: linear-gradient(135deg,#0288D1,#01579B); color:white; border:none; padding:12px 30px; border-radius:25px; font-size:1.1rem; font-weight:bold; cursor:pointer; margin-bottom:18px; box-shadow:0 4px 10px rgba(2,136,209,.4); }
+    .video-btn { background: linear-gradient(135deg,#D32F2F,#C62828) !important; box-shadow:0 4px 10px rgba(211,47,47,.4) !important; }
+
+    .activity-block { background:#FFF8E1; border:2px solid #FFE082; border-radius:18px; padding:20px; margin-bottom:22px; width:100%; }
+    .activity-heading { color:#E65100; font-size:1.25rem; margin-bottom:14px; font-weight:bold; }
+    .activity-line { font-size:1.25rem; line-height:2.4; margin-bottom:10px; }
+    .fillbox { border:2px solid #90A4AE; border-radius:10px; padding:6px 14px; font-size:1.2rem; font-family:'Traditional Arabic','Scheherazade New',serif; font-weight:700; min-width:140px; text-align:center; background:white; }
+    select.fillbox { cursor:pointer; }
+    textarea.fillbox { width:100%; min-height:85px; font-size:1.2rem; resize:vertical; direction:rtl; text-align:right; }
+    .check-btn { background:var(--secondary); color:white; border:none; padding:8px 22px; border-radius:20px; font-weight:bold; cursor:pointer; margin-top:8px; }
+    .result-msg { font-weight:bold; margin-top:8px; font-size:1.05rem; }
+    .model-answer-box { background:#F3E5F5; border:2px solid #CE93D8; border-radius:14px; padding:14px 18px; margin-top:10px; font-size:1.15rem; line-height:2; }
+    .model-answer-label { font-family:'Manjari',sans-serif; font-weight:700; color:#6A1B9A; font-size:0.95rem; margin-bottom:6px; }
+
+    table.gtable { width:100%; border-collapse: collapse; background:white; border-radius:12px; overflow:hidden; margin-top:10px; }
+    .gtable th { background: var(--teal); color:white; padding:12px; font-size:1.1rem; }
+    .gtable td { padding:12px; text-align:center; border-bottom:1px solid #eee; font-size:1.2rem; }
+    .gtable input, .gtable select { font-size:1.15rem; padding:6px; border-radius:8px; border:2px solid #B0BEC5; text-align:center; width:90%; font-family:'Traditional Arabic','Scheherazade New',serif; font-weight:700;}
+
+    .game-box { background: rgba(255,255,255,0.95); border-radius: 25px; padding: 25px; box-shadow: var(--shadow); width: 100%; max-width: 750px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; border: 4px solid #FFF; }
+    .game-instruction { font-size: 1.15rem; color: #37474F; margin-bottom: 20px; text-align: center; background: #E1F5FE; padding: 8px 20px; border-radius: 20px; font-weight: bold; }
+    .g1-image-box { width: 160px; height: 160px; background: #F5F5F5; border-radius: 20px; display: flex; justify-content: center; align-items: center; margin-bottom: 22px; border: 3px solid #E0E0E0; padding: 10px; }
+    .options-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; width: 100%; max-width: 500px; }
+    .option-btn { background:#FFF; border:3px solid #81D4FA; padding:14px; border-radius:18px; font-size:1.35rem; font-weight:bold; color:#01579B; cursor:pointer; box-shadow:0 4px 0 #4FC3F7; }
+    .option-btn:hover { background:#E1F5FE; }
+    .option-btn.correct { background:#C8E6C9 !important; border-color:#4CAF50 !important; color:#2E7D32 !important; box-shadow:0 4px 0 #388E3C !important; }
+    .option-btn.wrong { background:#FFCDD2 !important; border-color:#F44336 !important; color:#C62828 !important; box-shadow:0 4px 0 #D32F2F !important; }
+    .match-container { display:flex; justify-content:space-between; width:100%; gap:18px; margin-bottom:18px; }
+    .match-column { display:flex; flex-direction:column; gap:14px; flex:1; }
+    .match-item { background:white; border:3px solid #CFD8DC; border-radius:15px; padding:10px; display:flex; align-items:center; justify-content:center; min-height:78px; cursor:pointer; }
+    .match-item:hover { border-color:var(--blue); background:#E3F2FD; }
+    .match-item.selected { border-color:var(--accent); background:#FFF8E1; }
+    .match-item.matched { border-color:var(--secondary); background:#E8F5E9; opacity:.6; pointer-events:none; }
+    .match-item .svg-thumb { width:56px; height:56px; }
+    .match-item .text-thumb { font-size:1.3rem; font-weight:bold; }
+    .missing-word-display { font-size:2.4rem; font-weight:bold; color:#01579B; background:#E1F5FE; padding:14px 36px; border-radius:20px; margin-bottom:22px; border:2px dashed #0288D1; }
+    .letters-options { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+    .letter-btn { background:white; border:3px solid #81C784; width:64px; height:64px; border-radius:50%; font-size:1.7rem; font-weight:bold; color:#01579B; display:flex; justify-content:center; align-items:center; cursor:pointer; box-shadow:0 5px 0 #388E3C; }
+    .target-pic { width:110px; height:110px; margin-bottom:14px; }
+    .drop-slots { display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap; justify-content:center; }
+    .letter-slot { width:54px; height:54px; border:3px dashed #B0BEC5; background:#ECEFF1; border-radius:14px; display:flex; justify-content:center; align-items:center; font-size:1.6rem; font-weight:bold; }
+    .scrambled-letters { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+    .tile-btn { width:50px; height:50px; background:#FFE082; border:2px solid #FFB300; border-radius:12px; font-size:1.5rem; font-weight:bold; color:#E65100; display:flex; justify-content:center; align-items:center; cursor:pointer; box-shadow:0 4px 0 #FFA000; }
+
+    .quiz-q { background:white; border-radius:16px; padding:16px 20px; margin-bottom:16px; box-shadow:0 3px 10px rgba(0,0,0,.08); border-right:5px solid var(--primary); }
+    .quiz-q .qtext { font-size:1.25rem; margin-bottom:12px; font-weight:bold; }
+    .quiz-opts { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .quiz-opt { background:#F5F5F5; border:2px solid #E0E0E0; border-radius:12px; padding:10px; cursor:pointer; text-align:center; font-size:1.15rem; }
+    .quiz-opt.picked { border-color:var(--primary); background:#E1F5FE; }
+    .quiz-opt.correct-ans { border-color:#4CAF50; background:#C8E6C9; }
+    .quiz-opt.wrong-ans { border-color:#F44336; background:#FFCDD2; }
+    .submit-quiz-btn { background:linear-gradient(135deg,#0288D1,#01579B); color:white; border:none; padding:14px 40px; border-radius:25px; font-size:1.2rem; font-weight:bold; cursor:pointer; margin-top:10px; box-shadow:0 4px 10px rgba(2,136,209,.4); }
+    .quiz-score-box { background:#FFF9C4; border:2px solid #FBC02D; border-radius:18px; padding:18px; text-align:center; font-size:1.3rem; font-weight:bold; margin-bottom:18px; }
+
+    table.vocab-table { width:100%; border-collapse:collapse; }
+    .vocab-table th { background:var(--primary); color:white; padding:10px; font-size:1.05rem; }
+    .vocab-table td { padding:10px; border-bottom:1px solid #eee; font-size:1.2rem; text-align:center; }
+    .vocab-table tr:nth-child(even){ background:#FAFAFA; }
+    .grammar-note { background:#E1F5FE; border-radius:14px; padding:16px 20px; margin-bottom:18px; font-size:1.15rem; line-height:1.8; }
+
+    .modal-overlay { position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,.7); z-index:100; display:none; justify-content:center; align-items:center; padding:20px; }
+    .modal-overlay.active { display:flex; }
+    .reward-card { background:white; border-radius:30px; padding:30px; text-align:center; max-width:480px; width:100%; box-shadow:0 20px 40px rgba(0,0,0,.3); border:5px solid #FFD54F; }
+    .reward-icon { font-size:3.6rem; margin-bottom:10px; }
+    .reward-title { color:#2E7D32; font-size:2rem; margin-bottom:8px; }
+    .reward-subtitle { color:#E65100; font-size:1.2rem; margin-bottom:18px; }
+    .primary-action-btn { background:linear-gradient(135deg,#0288D1,#01579B); color:white; border:none; padding:12px 28px; border-radius:25px; font-size:1.1rem; font-weight:bold; cursor:pointer; }
+
+    .instructions-list { text-align:right; line-height:1.9; font-size:1.05rem; background:#F5F5F5; padding:20px; border-radius:15px; width:100%; font-family:'Manjari',sans-serif; font-weight:700; }
+
+    @media (max-width:600px){
+        .main-title{font-size:1.6rem;} .sub-title{font-size:1.15rem;}
+        .options-grid{grid-template-columns:1fr;} .match-container{flex-direction:column;}
+        .quiz-opts{grid-template-columns:1fr;}
+        .story-para p{font-size:1.15rem;}
+    }
+</style>
+</head>
+<body>
+<div id="app">
+    <header>
+        <div class="logo-area" onclick="showScreen('homeScreen')">
+            <div style="font-size:1.8rem;">🌴</div>
+            <div>
+                <h1 class="ar">اللغة العربية - الصف الثاني عشر</h1>
+                <span>PLUS TWO · UNIT 1 · LESSON 3</span>
+                <div class="sub ml">പ്ലസ് ടു അറേബിക് • യൂണിറ്റ് 1 • പാഠം 3</div>
+            </div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-item">⭐ <span id="valScore">0</span></div>
+            <div class="stat-item">❤️ <span id="valLives">3</span></div>
+            <div class="stat-item">🏆 <span id="valStars">0</span></div>
+        </div>
+        <div class="controls">
+            <button class="icon-btn" id="btnAudioToggle" onclick="toggleAudio()">🔊</button>
+            <button class="icon-btn" onclick="toggleFullscreen()">⛶</button>
+            <button class="icon-btn" onclick="showScreen('homeScreen')">🏠</button>
+        </div>
+    </header>
+
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <!-- HOME SCREEN -->
+    <div id="homeScreen" class="screen active">
+        <div class="home-card">
+            <h1 class="main-title ar">كَيْرَالَا ... وَنِعَمُ اللَّهِ الَّتِي لَا تُحْصَى</h1>
+            <h2 class="sub-title ml">Plus Two Arabic - Unit 1 - Lesson 3</h2>
+            <div class="author-tag ml">Prepared by : KATF STATE IT WING</div>
+            <div class="menu-grid">
+                <button class="btn-menu b1" onclick="showScreen('readingScreen')">📖 Read Travelogue Text</button>
+                <button class="btn-menu b2" onclick="showScreen('learnScreen')">🗂️ Learn Vocabulary</button>
+                <button class="btn-menu b6" onclick="showScreen('activitiesScreen')">📝 Textbook Activities</button>
+                <button class="btn-menu b3" onclick="showScreen('gamesMenuScreen')">🎮 Mini Games</button>
+                <button class="btn-menu b4" onclick="showScreen('quizScreen')">❓ Quiz Assessment (15)</button>
+                <button class="btn-menu b7" onclick="showScreen('vocabScreen')">📚 Full Glossary</button>
+                <button class="btn-menu b5" onclick="showScreen('grammarScreen')">🔤 Rhetoric: التَّشْبِيهُ (Simile)</button>
+                <button class="btn-menu b8" onclick="showScreen('instructionsScreen')">ℹ️ Instructions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- READING SCREEN -->
+    <div id="readingScreen" class="screen">
+        <div class="section-header">
+            <div class="section-title ar">📖 أَدَبُ الرَّحْلَةِ: كَيْرَالَا ... وَنِعَمُ اللَّهِ (Travelogue)</div>
+            <button class="back-btn" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box">
+            <div class="story-title-wrap"><span class="story-title ar">مُشَاطَرَةُ مَشَاعِرِ الرَّحَّالَةِ السَّعُودِيِّ «أَبِي الْيَازِي»</span></div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-bottom:18px;">
+                <button class="read-all-btn" style="margin-bottom:0;" onclick="readAllStory()">🔊 Read All / Stop</button>
+            </div>
+            <div id="textContainer"></div>
+        </div>
+    </div>
+
+    <!-- LEARN WORDS -->
+    <div id="learnScreen" class="screen">
+        <div class="section-header">
+            <div class="section-title ar">🗂️ نَتَعَلَّمُ الْمُفْرَدَاتِ (Learn Terms)</div>
+            <button class="back-btn" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box">
+            <div class="cards-grid" id="learnCardsGrid"></div>
+        </div>
+    </div>
+
+    <!-- ACTIVITIES SCREEN -->
+    <div id="activitiesScreen" class="screen">
+        <div class="section-header">
+            <div class="section-title ar">📝 الأَنْشِطَةُ الدِّرَاسِيَّةُ (Textbook Activities - Pages 22-23)</div>
+            <button class="back-btn" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box" id="activitiesContainer"></div>
+    </div>
+
+    <!-- GAMES MENU -->
+    <div id="gamesMenuScreen" class="screen">
+        <div class="section-header">
+            <div class="section-title ar">🎮 اِخْتَرْ لُعْبَةً (Choose a Game)</div>
+            <button class="back-btn" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="menu-grid" style="max-width:600px; margin:10px auto;">
+            <button class="btn-menu b1" onclick="launchGame(1)">1. Guess the Term</button>
+            <button class="btn-menu b2" onclick="launchGame(2)">2. Match Word & Meaning</button>
+            <button class="btn-menu b3" onclick="launchGame(3)">3. Find Missing Letter</button>
+            <button class="btn-menu b4" onclick="launchGame(4)">4. Unscramble Terms</button>
+        </div>
+    </div>
+
+    <div id="game1Screen" class="screen"><div class="game-box">
+        <div class="game-instruction ar">🎮 خَمِّنِ الْكَلِمَةَ الصَّحِيحَةَ!</div>
+        <div class="g1-image-box" id="g1ImgBox"></div>
+        <div class="options-grid" id="g1OptionsGrid"></div>
+    </div></div>
+
+    <div id="game2Screen" class="screen"><div class="game-box">
+        <div class="game-instruction ar">🔗 طَابِقْ بَيْنَ الصُّورَةِ وَالْكَلِمَةِ!</div>
+        <div class="match-container"><div class="match-column" id="g2PicsCol"></div><div class="match-column" id="g2WordsCol"></div></div>
+    </div></div>
+
+    <div id="game3Screen" class="screen"><div class="game-box">
+        <div class="game-instruction ar">🔍 جِدِ الْحَرْفَ النَّاقِصَ!</div>
+        <div class="g1-image-box" id="g3ImgBox"></div>
+        <div class="missing-word-display ar" id="g3WordDisplay"></div>
+        <div class="letters-options" id="g3LettersGrid"></div>
+    </div></div>
+
+    <div id="game4Screen" class="screen"><div class="game-box">
+        <div class="game-instruction ar">🧩 رَتِّبِ الْحُرُوفَ!</div>
+        <div class="target-pic" id="g4ImgBox"></div>
+        <div class="drop-slots" id="g4Slots"></div>
+        <div class="scrambled-letters" id="g4Tiles"></div>
+    </div></div>
+
+    <!-- QUIZ -->
+    <div id="quizScreen" class="screen">
+        <div class="section-header">
+            <div class="section-title ar">❓ اِخْتَبَارٌ (Plus Two Assessment - 15 Questions)</div>
+            <button class="back-btn" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box">
+            <div id="quizScoreBox" style="display:none;" class="quiz-score-box"></div>
+            <div id="quizContainer"></div>
+            <div style="text-align:center;"><button class="submit-quiz-btn" onclick="submitQuiz()">✅ Submit Assessment</button></div>
+        </div>
+    </div>
+
+    <!-- VOCAB -->
+    <div id="vocabScreen" class="screen">
+        <div class="section-header">
+            <div class="section-title ar">📚 مُعْجَمُ الْمُفْرَدَاتِ (Glossary)</div>
+            <button class="back-btn" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box">
+            <table class="vocab-table"><thead><tr><th class="ar">الكلمة / المصطلح</th><th>English Meaning</th><th>Malayalam</th></tr></thead><tbody id="vocabTableBody"></tbody></table>
+        </div>
+    </div>
+
+    <!-- GRAMMAR / RHETORIC SCREEN -->
+    <div id="grammarScreen" class="screen">
+        <div class="section-header">
+            <div class="section-title ar">🔤 عِلْمُ الْبَيَانِ: التَّشْبِيهُ وَأَرْكَانُهُ (Page 23)</div>
+            <button class="back-btn" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box">
+            <div class="grammar-note ml">
+                • <b>تَعْرِيفُ التَّشْبِيهِ (Definition of Simile):</b><br>
+                التَّشْبِيهُ هُوَ بَيَانُ أَنَّ شَيْئًا أَوْ أَكْثَرَ شَارَكَتْ غَيْرَهَا فِي صِفَةٍ أَوْ أَكْثَرَ بِأَدَاةٍ هِيَ (الْكَافُ) أَوْ نَحْوِهَا.<br><br>
+                • <b>أَرْكَانُ التَّشْبِيهِ الأَرْبَعَةُ (4 Pillars of Simile):</b><br>
+                1. <b>الْمُشَبَّهُ:</b> الشَّيْءُ الَّذِي نُرِيدُ تَشْبِيهَهُ.<br>
+                2. <b>الْمُشَبَّهُ بِهِ:</b> الشَّيْءُ الَّذِي نُشَبِّهُ بِهِ (تَكُونُ الصِّفَةُ فِيهِ أَقْوَى).<br>
+                3. <b>أَدَاةُ التَّشْبِيهِ:</b> الْكَافُ (كـ)، كَأَنَّ، مِثْلَ، يُشْبِهُ.<br>
+                4. <b>وَجْهُ الشَّبَهِ:</b> الصِّفَةُ المشْتَرِكَةُ بَيْنَهُمَا.
+            </div>
+
+            <h3 class="ar" style="margin:15px 0 10px; color:var(--primary);">تَدْرِيبٌ: حَدِّدْ أَرْكَانَ التَّشْبِيهِ فِي الْجُمَلِ الآتِيَةِ (Page 23)</h3>
+            <table class="gtable">
+                <thead><tr><th class="ar">الْجُمْلَةُ</th><th class="ar">الْمُشَبَّهُ</th><th class="ar">أَدَاةُ التَّشْبِيهِ</th><th class="ar">الْمُشَبَّهُ بِهِ</th><th class="ar">وَجْهُ الشَّبَهِ</th></tr></thead>
+                <tbody>
+                    <tr><td class="ar">عَلِيٌّ كَالأَسَدِ فِي الشَّجَاعَةِ</td><td>عَلِيٌّ</td><td>الْكَافُ (كـ)</td><td>الأَسَدِ</td><td><input class="fillbox gpInp" data-ans="الشجاعة"></td></tr>
+                    <tr><td class="ar">وَجْهُ عِرْفَانَ كَالْبَدْرِ الْمُنِيرِ فِي الضِّيَاءِ</td><td>وَجْهُ عِرْفَانَ</td><td>الْكَافُ (كـ)</td><td>الْبَدْرِ</td><td><input class="fillbox gpInp" data-ans="الضياء"></td></tr>
+                    <tr><td class="ar">خُلُقُ جَاسِمٍ كَالْمَاءِ فِي الصَّفَاءِ</td><td>خُلُقُ جَاسِمٍ</td><td>الْكَافُ (كـ)</td><td>الْمَاءِ</td><td><input class="fillbox gpInp" data-ans="الصفاء"></td></tr>
+                </tbody>
+            </table>
+            <button class="check-btn" onclick="checkGrammarTable()">Check Answers</button>
+            <div class="result-msg" id="grammarResultMsg"></div>
+        </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div id="instructionsScreen" class="screen">
+        <div class="section-header">
+            <div class="section-title">ℹ️ Plus Two Student Instructions</div>
+            <button class="back-btn" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box">
+            <div class="instructions-list">
+                <ul>
+                    <li>• 📖 <b>Read Travelogue Text:</b> Read Saudi traveler Abu Al-Yazi's diary across Trivandrum, Poovar, Munnar, Kathakali, Sadya, and Athirappilly.</li>
+                    <li>• 🗂️ <b>Learn Vocabulary:</b> Master tourism, culinary, and cultural terms (Poovar, Kathakali, Sadya, Mattupetty, Athirappilly).</li>
+                    <li>• 📝 <b>Textbook Activities:</b> Solve Pages 22–23 exercises including Fill in Blanks, Hamdan's Booklet, 10-day Travel Journal, Agency Tourism Brochures, Documentary Script, and Paragraph Translation.</li>
+                    <li>• 🎮 <b>Mini Games:</b> 4 games for landmark and term matching.</li>
+                    <li>• ❓ <b>Quiz Assessment:</b> Test travelogue comprehension with 15 standard multiple-choice questions.</li>
+                    <li>• 🔤 <b>Rhetoric (التشبيـه):</b> Analyze the 4 pillars of Simile in Arabic literature.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="rewardModal">
+    <div class="reward-card">
+        <div class="reward-icon">🏅</div>
+        <h2 class="reward-title">مُمْتَاز! Outstanding! 🎉</h2>
+        <p class="reward-subtitle">You completed the activity for Lesson 3!</p>
+        <button class="primary-action-btn" onclick="closeRewardModal()">Continue</button>
+    </div>
+</div>
+
+<script>
+/* ============== LESSON 3 VOCABULARY DATABASE ============== */
+const VOCABULARY = [
+ { id:'poovar', word:'شَاطِئُ بُووَار', meaning:'Poovar Golden Beach (പൂവാർ സ്വർണ്ണത്തീരം)', letters:['ب','و','و','ا','ر'], missingLetter:'ب', missingDisplay:'ِ_ـووَار',
+   svg:`<svg viewBox="0 0 100 100"><rect x="0" y="60" width="100" height="40" fill="#FFD54F"/><path d="M0,60 Q25,45 50,60 T100,60 L100,0 L0,0 Z" fill="#0288D1"/><circle cx="80" cy="25" r="12" fill="#FFB300"/></svg>` },
+ { id:'kathakali', word:'لَعْبَةُ كَثَاكَلِي', meaning:'Kathakali Folk Dance (കഥകളി)', letters:['ك','ث','ا','ك','ل','ي'], missingLetter:'ك', missingDisplay:'ِ_ـثَاكَلِي',
+   svg:`<svg viewBox="0 0 100 100"><circle cx="50" cy="45" r="28" fill="#2E7D32"/><circle cx="50" cy="45" r="18" fill="#FFF"/><ellipse cx="50" cy="48" rx="8" ry="4" fill="#D32F2F"/><polygon points="50,5 30,22 70,22" fill="#FFB300"/></svg>` },
+ { id:'sadya', word:'وَجْبَةُ سَادْيَا', meaning:'Traditional Sadya Feast (സദ്യ)', letters:['س','ا','د','ي','ا'], missingLetter:'س', missingDisplay:'ِ_ـادْيَا',
+   svg:`<svg viewBox="0 0 100 100"><path d="M10,25 Q50,15 90,25 Q85,75 50,85 Q15,75 10,25 Z" fill="#4CAF50"/><circle cx="35" cy="45" r="6" fill="#FFF"/><circle cx="50" cy="45" r="6" fill="#FFD54F"/><circle cx="65" cy="45" r="6" fill="#E65100"/></svg>` },
+ { id:'mattupetty', word:'سَدُّ مَاتُوبِيتِي', meaning:'Mattupetty Dam & Echo Point (മാട്ടുപ്പെട്ടി അണക്കെട്ട്)', letters:['س','د'], missingLetter:'س', missingDisplay:'ِ_ـدٌّ',
+   svg:`<svg viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="#E1F5FE"/><rect x="25" y="30" width="50" height="60" rx="4" fill="#78909C"/><path d="M0,65 L25,65 L25,90 L0,90 Z" fill="#0288D1"/></svg>` },
+ { id:'athirappilly', word:'شَلَّالُ آتِيرَابَالِّي', meaning:'Athirappilly Waterfalls (അതിരപ്പള്ളി വെള്ളച്ചാട്ടം)', letters:['ش','ل','ا','ل'], missingLetter:'ش', missingDisplay:'ِ_ـلَّالٌ',
+   svg:`<svg viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="#E0F2F1"/><polygon points="0,0 35,0 28,100 0,100" fill="#5D4037"/><polygon points="65,0 100,0 100,100 72,100" fill="#5D4037"/><rect x="30" y="0" width="40" height="100" fill="#0288D1"/><path d="M35,25 H65 M33,55 H67" stroke="#FFF" stroke-width="4"/></svg>` },
+ { id:'brochure', word:'نَشْرَةٌ سِيَاحِيَّةٌ', meaning:'Tourism Brochure (വിനോദസഞ്ചാര ലഘുരേഖ)', letters:['ن','ش','ر','ة'], missingLetter:'ن', missingDisplay:'ِ_ـشْرَةٌ',
+   svg:`<svg viewBox="0 0 100 100"><rect x="20" y="15" width="60" height="70" rx="6" fill="#FFF8E1" stroke="#FFB300" stroke-width="3"/><line x1="30" y1="30" x2="70" y2="30" stroke="#E65100" stroke-width="4"/><line x1="30" y1="42" x2="70" y2="42" stroke="#78909C" stroke-width="3"/><line x1="30" y1="54" x2="60" y2="54" stroke="#78909C" stroke-width="3"/></svg>` },
+ { id:'tashbeeh', word:'التَّشْبِيهُ', meaning:'Simile in Rhetoric (ഉപമ)', letters:['ت','ش','ب','ي','ه'], missingLetter:'ت', missingDisplay:'ِ_ـشْبِيهٌ',
+   svg:`<svg viewBox="0 0 100 100"><circle cx="35" cy="50" r="22" fill="#80CBC4"/><circle cx="65" cy="50" r="22" fill="#80CBC4" opacity="0.7"/><line x1="35" y1="50" x2="65" y2="50" stroke="#004D40" stroke-width="4"/></svg>` },
+ { id:'film', word:'فِيلْمٌ وَثَائِقِيٌّ', meaning:'Documentary Film (ഡോക്യുമെന്ററി ചിത്രം)', letters:['ف','ي','ل','م'], missingLetter:'ف', missingDisplay:'ِ_ـيلْمٌ',
+   svg:`<svg viewBox="0 0 100 100"><rect x="15" y="25" width="70" height="50" rx="6" fill="#37474F"/><polygon points="42,38 65,50 42,62" fill="#FFD54F"/></svg>` }
+];
+
+/* Passages from Lesson 3 Abu Al-Yazi's Travelogue */
+const TEXT_PASSAGES = [
+ {role:'الْبِدَايَةُ وَالِانْطِلَاقُ', text:'أَوَّلًا أَحْمَدُ اللَّهَ تَعَالَى الَّذِي وَفَّقَنِي فِي رِحْلَتِي إِلَى كَيْرَالَا، وَحَفَظَنِي وَأَهْلِي مِنْ كُلِّ سُوءٍ. انْطَلَقْنَا مِنْ مَطَارِ الْمَلِكِ خَالِدٍ بِالرِّيَاضِ وَوَصَلْنَا إِلَى مَدِينَةِ تِيرُوفَانَانْتَابُورَام فِي كَيْرَالَا.'},
+ {role:'زِيَارَةُ بُووَار وَالشَّاطِئِ الذَّهَبِيِّ', text:'ذَهَبَ بِنَا السَّائِقُ إِلَى مَكَانٍ يُسَمَّى «بُووَار» (Poovar). رَكِبْنَا الْقَارِبَ وَشَاهَدْنَا الْبَحْرَ الْعَرَبِيَّ وَالْجُزُرَ الْمُحَاطَةَ بِهِ، وَيُسَمَّى الْمَكَانُ «الشَّاطِئَ الذَّهَبِيَّ»، مَعَ أَنْوَاعٍ كَثِيرَةٍ مِنَ الطُّيُورِ.'},
+ {role:'شَوَاطِئُ كُووَالَام وَشَانْغُومُوغَام', text:'فِي صَبَاحِ الْيَوْمِ التَّالِي، زُرْنَا حَدِيقَةَ الْحَيَوَانَاتِ فِي تِيرُوفَانَانْتَابُورَام، ثُمَّ اتَّجَهْنَا إِلَى شَاطِئِ كُووَالَام (Kovalam) وَشَاطِئِ شَانْغُومُوغَام (Sankumukam).'},
+ {role:'جَوْلَةُ مُونَّار وَمَزَارِعُ الشَّايِ', text:'سَافَرْنَا إِلَى مُونَّار وَاسْتَمْتَعْنَا فِي الطَّرِيقِ بِالشَّلَّالَاتِ وَالْحَيَوَانَاتِ الْبَرِّيَّةِ، وَتَجَوَّلْنَا عَلَى الأَفْيَالِ. مُونَّار تَحْتَوِي عَلَى حُقُولِ الشَّايِ الْمُرْتَفِعَةِ الرَّائِعَةِ، وَرَكِبْنَا سَيَّارَةَ الْجِيبِ (Jeep) لِلْوُصُولِ إِلَى الْمُنْتَجَعِ.'},
+ {role:'سَدُّ مَاتُوبِيتِي وَنُقْطَةُ الصَّدَى', text:'وَصَلْنَا إِلَى سَدِّ مَاتُوبِيتِي (Mattupetty Dam) وَإِلَى نُقْطَةِ الصَّدَى (Echo Point)، ثُمَّ زُرْنَا مَدِينَةَ مُونَّار وَشَرَيْنَا الشَّايَ وَالْجَزَرَ الطَّازَجَ.'},
+ {role:'فَنُّ الكَثَاكَلِي وَالْأَطْعِمَةُ التَّقْلِيدِيَّةُ', text:'شَاهَدْنَا لَعْبَةَ «كَتَهَاكَلِي» (Kathakali) وَهُوَ فَنٌّ تُرَاثِيٌّ شَعْبِيٌّ يُحْكَى قِصَّةً دِرَامِيَّةً. ثُمَّ تَذَوَّقْنَا وَجَبَاتِ الإِفْطَارِ كَالْبُوتُو وَالْكُادَالَا وَالسَّادْيَا (Sadya) الَّتِي تَحْتَوِي عَلَى ٤٠ نَوْعًا مِنَ الخَضَرِ وَالْبَابَادُومِ.'},
+ {role:'شَلَّالُ آتِيرَابَالِّي وَالْوَداعُ', text:'غَادَرْنَا مُونَّار إِلَى شَلَّالَاتِ آتِيرَابَالِّي (Athirappilly)، ثُمَّ اتَّجَهْنَا إِلَى مَدِينَةِ كُوتْشِي لِلشِّرَاءِ، وَمِنْ مَطَارِ كُوتْشِي عُدْنَا إِلَى جَدَّةَ بَعْدَ رِحْلَةٍ مُمْتِعَةٍ إِلَى أَرْضِ الشَّايِ وَالْبَهَارَاتِ.'}
+];
+
+/* Glossary list */
+const VOCAB_LIST = [
+ ['أَدَبُ الرَّحْلَةِ','Travel Literature','സഞ്ചാര സാഹിത്യം'],['الشَّاطِئُ الذَّهَبِيُّ','Golden Beach','സ്വർണ്ണത്തീരം'],
+ ['حُقُولُ الشَّايِ','Tea Gardens','തേയിലത്തോട്ടങ്ങൾ'],['نُقْطَةُ الصَّدَى','Echo Point','എക്കോ പോയിന്റ്'],
+ ['سَدٌّ (ج) سُدُودٌ','Dam','അണക്കെട്ട്'],['كَثَاكَلِي','Kathakali Folk Drama','കഥകളി'],
+ ['سَادْيَا','Sadya Traditional Feast','പരമ്പരാഗത സദ്യ'],['شَلَّالٌ (ج) شَلَّالَاتٌ','Waterfall','വെള്ളച്ചാട്ടം'],
+ ['نَشْرَةٌ سِيَاحِيَّةٌ','Tourism Brochure','സഞ്ചാര ലഘുരേഖ'],['فِيلْمٌ وَثَائِقِيٌّ','Documentary Film','ഡോക്യുമെന്ററി ചിത്രം'],
+ ['التَّشْبِيهُ','Simile','ഉپമ'],['أَرْكَانُ التَّشْبِيهِ','Pillars of Simile','ഉപമാ ഘടകങ്ങൾ']
+];
+
+let state = { score:0, lives:3, stars:0, audioEnabled:true, activeGame:null, currentGameIndex:0, gameQueue:[], quizSubmitted:false };
+
+let audioCtx=null;
+function initAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }
+function playSound(type){
+  if(!state.audioEnabled) return; initAudio();
+  const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  const now=audioCtx.currentTime;
+  if(type==='correct'){ osc.type='sine'; osc.frequency.setValueAtTime(523.25,now); osc.frequency.exponentialRampToValueAtTime(783.99,now+0.3); gain.gain.setValueAtTime(0.3,now); gain.gain.exponentialRampToValueAtTime(0.01,now+0.4); osc.start(now); osc.stop(now+0.4); }
+  else if(type==='wrong'){ osc.type='sawtooth'; osc.frequency.setValueAtTime(220,now); osc.frequency.linearRampToValueAtTime(130,now+0.3); gain.gain.setValueAtTime(0.3,now); gain.gain.exponentialRampToValueAtTime(0.01,now+0.35); osc.start(now); osc.stop(now+0.35); }
+  else if(type==='click'){ osc.type='triangle'; osc.frequency.setValueAtTime(400,now); gain.gain.setValueAtTime(0.15,now); gain.gain.exponentialRampToValueAtTime(0.01,now+0.08); osc.start(now); osc.stop(now+0.08); }
+  else if(type==='fanfare'){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>{ const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.setValueAtTime(f, now+i*0.12); g.gain.setValueAtTime(0.2, now+i*0.12); g.gain.exponentialRampToValueAtTime(0.01, now+i*0.12+0.3); o.start(now+i*0.12); o.stop(now+i*0.12+0.3); }); }
+}
+
+function speakArabic(text, onend){
+  if(!state.audioEnabled) return;
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang='ar-SA'; u.rate=0.82;
+    const voices = window.speechSynthesis.getVoices();
+    const v = voices.find(v=>v.lang.startsWith('ar'));
+    if(v) u.voice = v;
+    if(onend) u.onend = onend;
+    window.speechSynthesis.speak(u);
+  }
+}
+function toggleAudio(){ state.audioEnabled=!state.audioEnabled; document.getElementById('btnAudioToggle').innerText = state.audioEnabled?'🔊':'🔇'; if(!state.audioEnabled) window.speechSynthesis.cancel(); }
+function toggleFullscreen(){ if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(()=>{}); } else if(document.exitFullscreen){ document.exitFullscreen(); } }
+
+function showScreen(id){
+  playSound('click'); window.speechSynthesis.cancel();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const t=document.getElementById(id); if(t) t.classList.add('active');
+  if(id==='learnScreen') renderLearnCards();
+  if(id==='readingScreen') renderStory();
+  if(id==='activitiesScreen') renderActivities();
+  if(id==='quizScreen') renderQuiz();
+  if(id==='vocabScreen') renderVocabTable();
+}
+function updateStatsUI(){
+  document.getElementById('valScore').innerText=state.score;
+  document.getElementById('valLives').innerText=state.lives;
+  document.getElementById('valStars').innerText=state.stars;
+  document.getElementById('progressBar').style.width = Math.min(100, state.score/2)+'%';
+}
+
+function renderStory(){
+  const c=document.getElementById('textContainer'); c.innerHTML='';
+  TEXT_PASSAGES.forEach((item)=>{
+    const div=document.createElement('div'); div.className='story-para';
+    div.innerHTML = `<p class="ar"><b>[${item.role}]</b> : ${item.text}</p><button class="mini-play" onclick="speakArabic(this.dataset.t)" data-t="${item.text}">🔊</button>`;
+    c.appendChild(div);
+  });
+}
+let storyReading=false;
+function readAllStory(){
+  if(storyReading){ window.speechSynthesis.cancel(); storyReading=false; return; }
+  storyReading=true; let i=0;
+  function next(){
+    if(i>=TEXT_PASSAGES.length || !storyReading){ storyReading=false; return; }
+    speakArabic(`${TEXT_PASSAGES[i].text}`, ()=>{ i++; next(); });
+  }
+  next();
+}
+
+function renderLearnCards(){
+  const grid=document.getElementById('learnCardsGrid'); grid.innerHTML='';
+  VOCABULARY.forEach(item=>{
+    const card=document.createElement('div'); card.className='word-card';
+    card.onclick=()=>{ card.classList.add('playing'); speakArabic(item.word); playSound('click'); setTimeout(()=>card.classList.remove('playing'),1200); };
+    card.innerHTML = `<div class="card-svg-container">${item.svg}</div><div class="word-arabic ar">${item.word}</div><div class="word-meaning ml">${item.meaning}</div><button class="replay-btn">🔊 Listen</button>`;
+    grid.appendChild(card);
+  });
+}
+
+function renderActivities(){
+  const c=document.getElementById('activitiesContainer'); c.innerHTML=`
+  <!-- Activity 1: Fill in the Blanks (Page 22) -->
+  <div class="activity-block">
+    <div class="activity-heading ar">1) نُكْمِلُ الْجُمْلَةَ بِكَلِمَةٍ مُنَاسِبَةٍ (Page 22)</div>
+    <div class="activity-line ar">أ) يَجْرِي سِبَاقُ الْقَوَارِبِ فِي: <select class="fillbox act1Sel" data-ans="البحيرة"><option value="">---</option><option value="البحيرة">الْبُحَيْرَةِ</option><option value="البركة">الْبِرْكَةِ</option><option value="البشر">الْبَشَرِ</option></select></div>
+    <div class="activity-line ar">ب) آتِيرَابَالِّي مَشْهُورَةٌ بِـ: <select class="fillbox act1Sel" data-ans="الشلال"><option value="">---</option><option value="البرتقال">الْبُرْتُقَالِ</option><option value="الماعز">الْمَاعِزِ الْجَبَلِيِّ</option><option value="الشلال">الشَّلَّالِ</option></select></div>
+    <div class="activity-line ar">ج) يُسَمَّى الْمَكَانُ «الشَّاطِئَ الذَّهَبِيَّ» فِي: <select class="fillbox act1Sel" data-ans="بووار"><option value="">---</option><option value="مونار">مُونَّار</option><option value="بووار">بُووَار</option><option value="تيكادي">تِيكَادِي</option></select></div>
+    <div class="activity-line ar">د) شَرْقُ كَيْرَالَا مِنْطَقَةٌ: <select class="fillbox act1Sel" data-ans="جبلية"><option value="">---</option><option value="بحرية">بَحْرِيَّةٌ</option><option value="نهرية">نَهْرِيَّةٌ</option><option value="جبلية">جَبَلِيَّةٌ</option></select></div>
+    <button class="check-btn" onclick="checkAct1()">Check Answers</button>
+    <div class="result-msg" id="act1ResultMsg"></div>
+  </div>
+
+  <!-- Activity 2: Tourist Booklet for Hamdan Al-Naji (Page 22) -->
+  <div class="activity-block">
+    <div class="activity-heading ar">2) إِعْدَادُ كُتَيْبَةٍ سِيَاحِيَّةٍ (Booklet) لِلصَّدِيقِ حَمْدَان إِبْرَاهِيم (Page 22)</div>
+    <div class="activity-line ar">أَعِدَّ كُتَيْبَةً سِيَاحِيَّةً لِإِرْشَادِ الزَّائِرِينَ إِلَى وَجْهَاتِ كَيْرَالَا (الشَّوَاطِئ، الْجِبَال، الشَّلَّالَات، الأَيُورْفِيدَا):</div>
+    <textarea class="fillbox" placeholder="اكتب محتوى الكتيبة هنا..."></textarea>
+    <button class="check-btn" style="background:var(--purple);" onclick="toggleModelAnswer('act2Model')">💡 Show Model Booklet</button>
+    <div class="model-answer-box ar" id="act2Model" style="display:none;">
+      <div class="model-answer-label">✅ Model Tourist Booklet:</div>
+      <b>[دَلِيلُ الزَّائِرِ إِلَى كَيْرَالَا - أَرْضُ الْجَمَالِ]</b><br>
+      • <b>الشَّوَاطِئُ وَالْبُحَيْرَاتُ:</b> كُووَالَالَم، بُووَار (الشَّاطِئ الذَّهَبِي)، وَآلَابُورَا (فِينِيسِيَا الشَّرْقِ).<br>
+      • <b>الْمَنَاطِقُ الْجَبَلِيَّةُ:</b> مُونَّار (مَزَارِع الشَّاي وَسَدّ مَاتُوبِيتِي) وَوَيَنَاد.<br>
+      • <b>الشَّلَّالَاتُ وَالْمَحْمِيَّاتُ:</b> شَلَّالُ آتِيرَابَالِّي وَحَدِيقَةُ الْحَيَوَانَاتِ بِتِيرُوفَانَانْتَابُورَام.<br>
+      • <b>العِلَاجُ وَالتَّقَالِيدُ:</b> مَرَاكِزُ الأَيُورْفِيدَا، لَعْبَةُ الكَثَاكَلِي، وَوَجْبَةُ السَّادْيَا التَّقْلِيدِيَّةُ.
+    </div>
+  </div>
+
+  <!-- Activity 3: 10-Day Study Tour Diary (Page 22) -->
+  <div class="activity-block">
+    <div class="activity-heading ar">3) إِعْدَادُ مُذَكَّرَةٍ يَوْمِيَّةٍ لِرِحْلَةٍ دِرَاسِيَّةٍ (Page 22)</div>
+    <div class="activity-line ar">اُكْتُبْ مُذَكَّرَةً يَوْمِيَّةً عَنْ رِحْلَةٍ سِيَاحِيَّةٍ أَوْ دِرَاسِيَّةٍ اسْتَغْرَقَتْ أَيَّامًا:</div>
+    <textarea class="fillbox" placeholder="اكتب المذكرة اليومية هنا..."></textarea>
+    <button class="check-btn" style="background:var(--purple);" onclick="toggleModelAnswer('act3Model')">💡 Show Sample Journal</button>
+    <div class="model-answer-box ar" id="act3Model" style="display:none;">
+      <div class="model-answer-label">✅ Sample Tour Journal:</div>
+      <b>الأَحَد، ١٠ أُكْتُوبَر:</b> انْطَلَقْنَا فِي الصَّبَاحِ الْبَاكِرِ بِالْحَافِلَةِ إِلَى مُونَّار. اسْتَمْتَعْنَا بِمَشَاهَدَةِ الشَّلَّالَاتِ وَتَجَوَّلْنَا فِي مَزَارِعِ الشَّايِ الْخَضْرَاءِ.<br>
+      <b>الإِثْنَيْن، ١١ أُكْتُوبَر:</b> زُرْنَا سَدَّ مَاتُوبِيتِي وَنُقْطَةَ الصَّدَى، ثُمَّ شَاهَدْنَا عَرْضَ الكَثَاكَلِي التُّرَاثِيَّ فِي الْمَسَاءِ. كَانَتْ تَجْرِبَةً لا تُنْسَى!
+    </div>
+  </div>
+
+  <!-- Activity 4 & 5: Agency Tourism Brochure (Page 22-23) -->
+  <div class="activity-block">
+    <div class="activity-heading ar">4 & 5) إِعْدَادُ نَشْرَةٍ سِيَاحِيَّةٍ (Agency Brochure - Page 22-23)</div>
+    <div class="activity-line ar">أَعِدَّ نَشْرَةً سِيَاحِيَّةً (Brochure) لِوَكَالَةِ سَفَرٍ حَوْلَ الأَيُورْفِيدَا، الآثَارِ التَّارِيخِيَّةِ، أَوْ الرِّحْلَاتِ الْجَبَلِيَّةِ:</div>
+    <textarea class="fillbox" placeholder="اكتب النشرة السياحية هنا..."></textarea>
+    <button class="check-btn" style="background:var(--purple);" onclick="toggleModelAnswer('act4Model')">💡 Show Model Agency Brochure</button>
+    <div class="model-answer-box ar" id="act4Model" style="display:none;">
+      <div class="model-answer-label">✅ Model Agency Brochure:</div>
+      <b>[وَكَالَةُ «الْقَمَر» لِلسِّيَاحَةِ وَالسَّفَرِيَّاتِ - كَيْرَالَا]</b><br>
+      • <b>عُرُوضُ عُطْلَةِ الأَيُورْفِيدَا وَالسِّيَاحَةِ العِلَاجِيَّةِ:</b> اسْتَمْتِعْ بِأَفْضَلِ جَلَسَاتِ العِلَاجِ التَّقْلِيدِيِّ وَالاسْتِرْخَاءِ فِي طَبِيعَةِ كَيْرَالَا السَّاحِرَةِ.<br>
+      • <b>الْخِدْمَاتُ الْمُقَدَّمَةُ:</b> حَجْزُ الْفَنَادِقِ، تَأْجِيرُ سَيَّارَاتِ الْجِيبِ وَالْفَاخِرَةِ، جَوْلَاتُ سَفَارِي، وَرِحْلَاتُ الْقَوَارِبِ الْمَنْزِلِيَّةِ.<br>
+      • <b>لِلْحَجْزِ وَالتَّوَاصُلِ:</b> 0484-2345678 / info@alqamartravel.com
+    </div>
+  </div>
+
+  <!-- Activity 6: Translation into English (Page 23) -->
+  <div class="activity-block">
+    <div class="activity-heading ar">6) نُتَرْجِمُ الْفِقْرَةَ إِلَى اللُّغَةِ الإِنْجِلِيزِيَّةِ (Page 23)</div>
+    <div class="ar" style="background:#E1F5FE; padding:12px; border-radius:12px; font-size:1.15rem; margin-bottom:10px; line-height:2;">
+      «كَيْرَالَا وَلَايَةٌ مُبَارَكَةٌ بِطَبِيعَتِهَا الْجَمِيلَة فِي شَرْقِهَا الْجِبَالُ الْغَرْبِيَّةِ وَفِي غَرْبِهَا الْبَحْرُ الْعَرَبِيُّ. وَفِي كَيْرَالَا كَثِيرٌ مِنَ الْأَنْهَارِ وَتَضُمُّ ١٤ مَحْمِيَّة لِلْحَيَوَانَاتِ الْبَرِّيَّةِ وَمَحْمِيَّة لِلطُّيُور.»
+    </div>
+    <textarea class="fillbox" placeholder="Type English translation here..."></textarea>
+    <button class="check-btn" style="background:var(--purple);" onclick="toggleModelAnswer('act6Model')">💡 Show Translation Key</button>
+    <div class="model-answer-box" id="act6Model" style="display:none; text-align:left; direction:ltr;">
+      <div class="model-answer-label">✅ English Translation:</div>
+      "Kerala is a state blessed with its beautiful nature; in its east lie the Western Ghats and in its west is the Arabian Sea. In Kerala, there are many rivers, and it contains 14 wildlife sanctuaries and a bird sanctuary."
+    </div>
+  </div>
+  `;
+}
+
+function checkAct1(){
+  const sels=document.querySelectorAll('.act1Sel'); let correct=0;
+  sels.forEach(s=>{ if(s.value===s.dataset.ans){ s.style.borderColor='#4CAF50'; correct++; } else { s.style.borderColor='#F44336'; } });
+  const r=document.getElementById('act1ResultMsg'); r.style.color = correct===sels.length?'#2E7D32':'#C62828';
+  r.innerText = `Score: ${correct}/${sels.length} ${correct===sels.length?'🎉 Outstanding!':'— Check answers again!'}`;
+  if(correct===sels.length){ state.score+=20; state.stars+=1; updateStatsUI(); playSound('correct'); }
+}
+
+function toggleModelAnswer(id){
+  const el=document.getElementById(id);
+  const showing = el.style.display==='block';
+  el.style.display = showing ? 'none' : 'block';
+  if(!showing){ state.score+=10; updateStatsUI(); }
+}
+
+function checkGrammarTable(){
+  const inps=document.querySelectorAll('.gpInp'); let correct=0;
+  inps.forEach(inp=>{
+    if(inp.value.trim().includes(inp.dataset.ans)){ inp.style.borderColor='#4CAF50'; correct++; }
+    else { inp.style.borderColor='#F44336'; }
+  });
+  const r=document.getElementById('grammarResultMsg'); r.style.color = correct===inps.length?'#2E7D32':'#C62828';
+  r.innerText = `Score: ${correct}/${inps.length} ${correct===inps.length?'🎉 Outstanding Simile Analysis!':'— Review the 4 pillars!'}`;
+  if(correct===inps.length){ state.score+=20; state.stars+=1; updateStatsUI(); playSound('correct'); }
+}
+
+function renderVocabTable(){
+  const tb=document.getElementById('vocabTableBody'); tb.innerHTML='';
+  VOCAB_LIST.forEach(v=>{ tb.innerHTML += `<tr><td class="ar">${v[0]}</td><td>${v[1]}</td><td class="ml">${v[2]}</td></tr>`; });
+}
+
+function launchGame(n){
+  state.activeGame=n; state.currentGameIndex=0;
+  state.gameQueue=[...VOCABULARY].sort(()=>Math.random()-0.5);
+  if(n===1) renderGame1(); else if(n===2) renderGame2(); else if(n===3) renderGame3(); else renderGame4();
+}
+function nextQuestion(){
+  state.currentGameIndex++;
+  if(state.currentGameIndex>=4 || state.currentGameIndex>=state.gameQueue.length){
+    state.stars+=1; updateStatsUI(); showRewardModal();
+  } else {
+    if(state.activeGame===1) renderGame1(); else if(state.activeGame===2) renderGame2(); else if(state.activeGame===3) renderGame3(); else renderGame4();
+  }
+}
+function handleAnswer(isCorrect, el){
+  if(isCorrect){ state.score+=10; playSound('correct'); if(el) el.classList.add('correct'); updateStatsUI(); setTimeout(nextQuestion,900); }
+  else { playSound('wrong'); if(el) el.classList.add('wrong'); state.lives--; updateStatsUI(); if(state.lives<=0){ setTimeout(()=>{ alert('Game Over! Try again.'); showScreen('homeScreen'); state.lives=3; updateStatsUI(); },500); } }
+}
+function renderGame1(){
+  showScreen('game1Screen');
+  const item=state.gameQueue[state.currentGameIndex];
+  document.getElementById('g1ImgBox').innerHTML=item.svg;
+  const options=[item.word];
+  while(options.length<4){ const r=VOCABULARY[Math.floor(Math.random()*VOCABULARY.length)].word; if(!options.includes(r)) options.push(r); }
+  options.sort(()=>Math.random()-0.5);
+  const grid=document.getElementById('g1OptionsGrid'); grid.innerHTML='';
+  options.forEach(opt=>{ const btn=document.createElement('button'); btn.className='option-btn ar'; btn.innerText=opt;
+    btn.onclick=()=>{ speakArabic(opt); handleAnswer(opt===item.word, btn); }; grid.appendChild(btn); });
+}
+let g2SelPic=null,g2SelWord=null,g2Matches=0;
+function renderGame2(){
+  showScreen('game2Screen'); g2SelPic=null; g2SelWord=null; g2Matches=0;
+  const items=state.gameQueue.slice(state.currentGameIndex, state.currentGameIndex+3);
+  const shuffledWords=[...items].sort(()=>Math.random()-0.5);
+  const pc=document.getElementById('g2PicsCol'), wc=document.getElementById('g2WordsCol'); pc.innerHTML=''; wc.innerHTML='';
+  items.forEach(item=>{ const d=document.createElement('div'); d.className='match-item'; d.dataset.id=item.id;
+    d.innerHTML=`<div class="svg-thumb">${item.svg}</div>`;
+    d.onclick=()=>{ playSound('click'); document.querySelectorAll('#g2PicsCol .match-item').forEach(e=>e.classList.remove('selected')); d.classList.add('selected'); g2SelPic=item.id; checkMatch(); };
+    pc.appendChild(d); });
+  shuffledWords.forEach(item=>{ const d=document.createElement('div'); d.className='match-item'; d.dataset.id=item.id;
+    d.innerHTML=`<div class="text-thumb ar">${item.word}</div>`;
+    d.onclick=()=>{ speakArabic(item.word); document.querySelectorAll('#g2WordsCol .match-item').forEach(e=>e.classList.remove('selected')); d.classList.add('selected'); g2SelWord=item.id; checkMatch(); };
+    wc.appendChild(d); });
+}
+function checkMatch(){
+  if(g2SelPic && g2SelWord){
+    if(g2SelPic===g2SelWord){
+      playSound('correct'); state.score+=10; g2Matches++;
+      const p=document.querySelector(`#g2PicsCol .match-item[data-id="${g2SelPic}"]`), w=document.querySelector(`#g2WordsCol .match-item[data-id="${g2SelWord}"]`);
+      if(p) p.classList.add('matched'); if(w) w.classList.add('matched');
+      g2SelPic=null; g2SelWord=null; updateStatsUI();
+      if(g2Matches>=3) setTimeout(nextQuestion,900);
+    } else {
+      playSound('wrong'); state.lives--; updateStatsUI();
+      const p=document.querySelector('#g2PicsCol .selected'), w=document.querySelector('#g2WordsCol .selected');
+      if(p) p.classList.add('wrong'); if(w) w.classList.add('wrong');
+      setTimeout(()=>{ if(p) p.classList.remove('selected','wrong'); if(w) w.classList.remove('selected','wrong'); g2SelPic=null; g2SelWord=null; },600);
+    }
+  }
+}
+function renderGame3(){
+  showScreen('game3Screen'); const item=state.gameQueue[state.currentGameIndex];
+  document.getElementById('g3ImgBox').innerHTML=item.svg;
+  document.getElementById('g3WordDisplay').innerText=item.missingDisplay;
+  const opts=['ب','ش','س','ن','ف','ت']; const shuffled=[...new Set([item.missingLetter,...opts])].sort(()=>Math.random()-0.5).slice(0,4);
+  if(!shuffled.includes(item.missingLetter)) shuffled[0]=item.missingLetter;
+  const grid=document.getElementById('g3LettersGrid'); grid.innerHTML='';
+  shuffled.forEach(l=>{ const btn=document.createElement('button'); btn.className='letter-btn ar'; btn.innerText=l;
+    btn.onclick=()=>{ speakArabic(l); handleAnswer(l===item.missingLetter, btn); }; grid.appendChild(btn); });
+}
+let g4Letters=[];
+function renderGame4(){
+  showScreen('game4Screen'); const item=state.gameQueue[state.currentGameIndex]; g4Letters=[];
+  document.getElementById('g4ImgBox').innerHTML=item.svg;
+  const slotsDiv=document.getElementById('g4Slots'); slotsDiv.innerHTML='';
+  item.letters.forEach(()=>{ const s=document.createElement('div'); s.className='letter-slot'; slotsDiv.appendChild(s); });
+  const scrambled=[...item.letters].sort(()=>Math.random()-0.5);
+  const tilesDiv=document.getElementById('g4Tiles'); tilesDiv.innerHTML='';
+  scrambled.forEach(l=>{ const t=document.createElement('div'); t.className='tile-btn ar'; t.innerText=l;
+    t.onclick=()=>{ if(t.style.visibility==='hidden') return; speakArabic(l); playSound('click');
+      g4Letters.push(l); t.style.visibility='hidden';
+      const slots=document.querySelectorAll('.letter-slot'); slots[g4Letters.length-1].innerText=l;
+      if(g4Letters.length===item.letters.length){ const ok=g4Letters.join('')===item.letters.join(''); handleAnswer(ok,null); } };
+    tilesDiv.appendChild(t); });
+}
+function showRewardModal(){ playSound('fanfare'); document.getElementById('rewardModal').classList.add('active'); }
+function closeRewardModal(){ document.getElementById('rewardModal').classList.remove('active'); showScreen('homeScreen'); }
+
+const QUIZ = [
+ {q:'مَنْ هُوَ كَاتِبُ أَدَبِ الرَّحْلَةِ عَنْ كَيْرَالَا فِي الدَّرْسِ؟', opts:['أَبُو الْيَازِي (الرَّحَّالَةُ السَّعُودِيُّ)','مُحْيِي الدِّينِ الأَلْوَائِي','ن. ك. أَحْمَد الْمَوْلَوِي','جَابِر'], ans:0},
+ {q:'مِنْ أَيِّ مَطَارٍ انْطَلَقَتْ رِحْلَةُ أَبِي الْيَازِي؟', opts:['مَطَارِ الْمَلِكِ خَالِدٍ بِالرِّيَاضِ','مَطَارِ دُبَي','مَطَارِ جَدَّة','مَطَارِ كَالِيكُوت'], ans:0},
+ {q:'مَا اسْمُ الشَّاطِئِ الَّذِي رَكِبُوا فِيهِ الْقَارِبَ فِي «بُووَار» (Poovar)؟', opts:['الشَّاطِئُ الذَّهَبِيُّ','شَاطِئُ كُووَالَالَم','شَاطِئُ شَانْغُومُوغَام','شَاطِئُ كَالِيكُوت'], ans:0},
+ {q:'فِي أَيِّ مَدِينَةٍ يَقَعُ «سَدُّ مَاتُوبِيتِي» (Mattupetty Dam) وَنُقْطَةُ الصَّدَى؟', opts:['مُونَّار','تِيرُوفَانَانْتَابُورَام','كُوتْشِي','آلَابُورَا'], ans:0},
+ {q:'مَا هُوَ فَنُّ «الْكَتَهَاكَلِي» (Kathakali) حَسَبَ النَّصِّ؟', opts:['لَعْبٌ تُؤَثِّرُ فِيهِ التَّقَالِيدُ وَتُحْكَى قِصَّةٌ دِرَامِيَّةٌ','سِبَاقُ قَوَارِبَ','وَجْبَةُ طَعَامٍ','مَهْرَجَانُ فِيلَةٍ'], ans:0},
+ {q:'كَمْ نَوْعًا مِنَ الْخَضَرِ تَحْتَوِي عَلَيْهِ وَجْبَةُ «السَّادْيَا» (Sadya) التَّقْلِيدِيَّةُ؟', opts:['نَحْوُ ٤٠ نَوْعًا','١0 أَنْوَاعٍ','٥ أَنْوَاعٍ','١٠٠ نَوْعٍ'], ans:0},
+ {q:'مَا اسْمُ الشَّلَّالِ المَشْهُورِ الَّذِي زَارُوهُ بَعْدَ مُونَّار؟', opts:['شَلَّالُ آتِيرَابَالِّي','شَلَّالُ نِيَاجَارَا','شَلَّالُ مِينْمُوتِّي','شَلَّالُ سُوتِيبَارَا'], ans:0},
+ {q:'مَا هِيَ «نُقْطَةُ الصَّدَى» (Echo Point)؟', opts:['مِنْطَقَةٌ يُمْكِنُ فِيهَا سَمَاعُ أَصْدَاءِ الصَّوْتِ بِوُضُوحٍ','مَطْعَمٌ شَعْبِيٌّ','مِينَاءٌ بَحَرِيٌّ','حَدِيقَةُ حَيَوَانَاتٍ'], ans:0},
+ {q:'مَا هُوَ تَعْرِيفُ «التَّشْبِيهِ» فِي الْبَلَاغَةِ؟', opts:['بَيَانُ أَنَّ شَيْئًا شَارَكَ غَيْرَهُ فِي صِفَةٍ بِأَدَاةٍ','أَمْرٌ بِالْفِعْلِ','نَهْيٌ عَنِ الْفِعْلِ','اسْمٌ مَجْرُورٌ'], ans:0},
+ {q:'كَمْ رُكْنًا لِلتَّشْبِيهِ؟', opts:['٤ أَرْكَانٍ (المشبه، المشبه به، الأداة، وجه الشبه)','٢ رُكْنَانِ','٣ أَرْكَانٍ','٥ أَرْكَانٍ'], ans:0},
+ {q:'فِي جُمْلَةِ "عَلِيٌّ كَالأَسَدِ فِي الشَّجَاعَةِ"، الْمُشَبَّهُ بِهِ هُوَ:', opts:['الأَسَدِ','عَلِيٌّ','الْكَافُ','الشَّجَاعَةُ'], ans:0},
+ {q:'فِي جُمْلَةِ "خُلُقُ جَاسِمٍ كَالْمَاءِ فِي الصَّفَاءِ"، وَجْهُ الشَّبَهِ هُوَ:', opts:['الصَّفَاءُ','خُلُقُ','جَاسِمٌ','الْمَاءِ'], ans:0},
+ {q:'مَا هِيَ السَّيَّارَةُ الَّتِي اسْتَخْدَمُوهَا لِلْوُصُولِ إِلَى المُنْتَجَعِ فِي مُونَّار؟', opts:['سَيَّارَةُ جِيب (Jeep)','حَافِلَةٌ كَبِيرَةٌ','قِطَارٌ','دَرَّاجَةٌ'], ans:0},
+ {q:'مِنْ أَيِّ مَطَارٍ غَادَرُوا كَيْرَالَا فِي خِتَامِ الرِّحْلَةِ إِلَى جَدَّة؟', opts:['مَطَارِ كُوتْشِي','مَطَارِ تِيرُوفَانَانْتَابُورَام','مَطَارِ كَالِيكُوت','مَطَارِ كَنُور'], ans:0},
+ {q:'تَرْجَمَةُ "Kerala is a state blessed with its beautiful nature":', opts:['كَيْرَالَا وَلَايَةٌ مُبَارَكَةٌ بِطَبِيعَتِهَا الْجَمِيلَةِ','كَيْرَالَا جَبَلٌ كَبِيرٌ','كَيْرَالَا مَدِينَةٌ قَدِيمَةٌ','كَيْرَالَا بَحْرٌ عَمِيقٌ'], ans:0}
+];
+
+function renderQuiz(){
+  state.quizSubmitted=false;
+  document.getElementById('quizScoreBox').style.display='none';
+  const c=document.getElementById('quizContainer'); c.innerHTML='';
+  QUIZ.forEach((item,qi)=>{
+    const qd=document.createElement('div'); qd.className='quiz-q';
+    qd.innerHTML = `<div class="qtext ar">${qi+1}. ${item.q}</div><div class="quiz-opts" id="qopts${qi}"></div>`;
+    c.appendChild(qd);
+    const od=qd.querySelector('#qopts'+qi);
+    item.opts.forEach((opt,oi)=>{
+      const b=document.createElement('div'); b.className='quiz-opt ar'; b.innerText=opt; b.dataset.qi=qi; b.dataset.oi=oi;
+      b.onclick=()=>{ if(state.quizSubmitted) return; document.querySelectorAll(`#qopts${qi} .quiz-opt`).forEach(e=>e.classList.remove('picked')); b.classList.add('picked'); playSound('click'); };
+      od.appendChild(b);
+    });
+  });
+}
+
+function submitQuiz(){
+  if(state.quizSubmitted) return; state.quizSubmitted=true;
+  let score=0;
+  QUIZ.forEach((item,qi)=>{
+    const opts=document.querySelectorAll(`#qopts${qi} .quiz-opt`);
+    const picked=document.querySelector(`#qopts${qi} .picked`);
+    if(picked && parseInt(picked.dataset.oi)===item.ans) score++;
+    opts.forEach(o=>{ if(parseInt(o.dataset.oi)===item.ans) o.classList.add('correct-ans'); else if(o.classList.contains('picked')) o.classList.add('wrong-ans'); });
+  });
+  state.score += score*10; state.stars += (score>=12?2:1); updateStatsUI();
+  const box=document.getElementById('quizScoreBox'); box.style.display='block';
+  box.innerHTML = `🏆 Score: ${score} / 15 ${score>=12?'— Outstanding Mastery! 🎉':score>=8?'— Good Job! 👍':'— Review and Practice! 💪'}`;
+  playSound(score>=12?'fanfare':'correct');
+}
+
+window.onload=function(){ updateStatsUI(); if('speechSynthesis' in window){ window.speechSynthesis.getVoices(); } };
+</script>
+</body>
+</html>
